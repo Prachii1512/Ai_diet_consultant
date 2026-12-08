@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Diet Consultant</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.2.2/dist/cdn.min.js" defer></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+  <!-- Hero Section -->
+  <section class="bg-white shadow-md py-12 px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-4xl font-extrabold text-gray-900">AI Diet Consultant</h1>
+    <p class="mt-4 text-lg">Get personalized diet plans based on your health, preferences, and goals</p>
+    <a href="#form" class="mt-6 inline-block bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700">Get Started</a>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-12 bg-gray-50 text-center">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-xl font-semibold">Personalized</h3>
+        <p>Tailored to your health profile and goals.</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold">Time-Saving</h3>
+        <p>Instant AI-generated recommendations.</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold">Cost Effective</h3>
+        <p>Save money on unnecessary consultations.</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold">Accessible</h3>
+        <p>Anywhere, anytime from your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section id="form" class="py-12">
+    <div class="max-w-xl mx-auto bg-white p-8 shadow-md rounded-lg">
+      <h2 class="text-2xl font-bold mb-6 text-center">Enter Your Details</h2>
+      <form method="POST">
+        <div class="grid grid-cols-1 gap-4">
+          <input type="number" name="height" step="0.01" placeholder="Height (cm)" required class="border p-2 rounded">
+          <input type="number" name="weight" step="0.01" placeholder="Weight (kg)" required class="border p-2 rounded">
+          <input type="number" name="weight_target" step="0.01" placeholder="Target Weight (kg)" required class="border p-2 rounded">
+          <input type="text" name="gender" placeholder="Gender" required class="border p-2 rounded">
+          <input type="text" name="blood_group" placeholder="Blood Group" required class="border p-2 rounded">
+          <input type="text" name="disease" placeholder="Medical History" class="border p-2 rounded">
+          <input type="number" name="age" step="0.01" placeholder="age" required class="border p-2 rounded">
+          <select name="preference" class="border p-2 rounded">
+            <option value="vegetarian">Vegetarian</option>
+            <option value="non-vegetarian">Non-Vegetarian</option>
+            <option value="veg-nonveg">veg-nonveg</option>
+            <option value="vegan">veg-nonveg</option>
+          </select>
+          <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Get Diet Plan</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Result Section -->
+  {% if bmi %}
+  <section class="bg-white py-8">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center mb-4">Your BMI: {{ bmi }}</h2>
+      <h3 class="text-xl font-semibold mb-2">Recommended Diet Plan</h3>
+      <ul class="list-disc list-inside space-y-2">
+        {% for item in nutrition_recommendations %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Food Recognition Section -->
+  <section class="py-12 bg-white">
+    <div class="max-w-xl mx-auto p-6 bg-gray-100 rounded shadow-md">
+      <h2 class="text-xl font-bold mb-4">🍽️ Image-Based Food Recognition</h2>
+      <input type="file" id="foodImage" accept="image/*" class="block mb-4" />
+      <button onclick="uploadFoodImage()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Upload</button>
+      <div id="foodResult" class="mt-4 text-lg font-medium">{% if food_result %}{{ food_result }}{% endif %}</div>
+    </div>
+  </section>
+
+  <!-- Future Features Section -->
+  <section class="py-12 bg-gray-50 text-center">
+    <h2 class="text-2xl font-bold mb-4">Upcoming Features</h2>
+    <ul class="text-lg space-y-2">
+      <li>💬 AI Chatbot for Nutrition Queries</li>
+      <li>📊 Nutrient Tracking & Progress Visualization</li>
+    </ul>
+  </section>
+
+  <script>
+    async function uploadFoodImage() {
+      const input = document.getElementById("foodImage");
+      const file = input.files[0];
+      if (!file) return alert("Please select an image");
+
+      const formData = new FormData();
+      formData.append("image", file);
+
+      const res = await fetch("/upload-image", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await res.json();
+      document.getElementById("foodResult").innerText = data.result || data.error;
+    }
+  </script>
+</body>
+
+</html>
+

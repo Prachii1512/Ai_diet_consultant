@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Free AI diet planning for Indian food</h1>
+  <p>Get a personalised plan for your weight goal or medical condition, and scan any meal to see its calories and protein.</p>
+  <a class="btn" href="{{ url_for('auth.register') }}">Create your free plan</a>
+</section>
+<section class="grid3">
+  <div class="card"><h3>🍛 Indian-first plans</h3><p>Rotis, dal, sabzi, idli and more, matched to veg, non-veg, vegan or Jain diets.</p></div>
+  <div class="card"><h3>📷 Meal scanner</h3><p>Click a photo of your plate. AI estimates calories, protein, carbs and fat.</p></div>
+  <div class="card"><h3>🛡️ Safety checks</h3><p>Unrealistic goals are caught and adjusted before any plan is generated.</p></div>
+</section>
+{% endblock %}

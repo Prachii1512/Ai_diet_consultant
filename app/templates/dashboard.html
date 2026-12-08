@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Desi Diet AI{% endblock %}
+{% block content %}
+<h1>Namaste, {{ user.name }} 👋</h1>
+
+{% if not profile %}
+  <div class="card"><p>Complete your health profile to get a personalised plan.</p>
+  <a class="btn" href="{{ url_for('profile.edit') }}">Set up profile</a></div>
+{% else %}
+  <div class="grid4">
+    <div class="stat"><span>BMI</span><strong>{{ metrics.bmi }}</strong><small>{{ metrics.bmi_category }}</small></div>
+    <div class="stat"><span>Target BMI</span><strong>{{ metrics.target_bmi }}</strong><small>{{ profile.target_weight_kg }} kg</small></div>
+    <div class="stat"><span>Daily calories</span><strong>{{ metrics.calories }}</strong><small>kcal / day</small></div>
+    <div class="stat"><span>Timeline</span><strong>{{ metrics.weeks }}</strong><small>weeks</small></div>
+  </div>
+
+  {% if check and check.warnings %}
+    <div class="flash warning"><ul>{% for w in check.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>
+  {% endif %}
+
+  <div class="card">
+    <h3>Diet plan</h3>
+    <form method="post" action="{{ url_for('plan.generate') }}" id="generate-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn" type="submit" id="generate-btn">Generate new AI plan</button>
+    </form>
+    {% if plan %}
+      <p class="muted">Latest plan: {{ plan.created_at|ist }} · <a href="{{ url_for('plan.view', plan_id=plan.id) }}">View</a></p>
+    {% endif %}
+  </div>
+{% endif %}
+
+<div class="card">
+  <h3>Today's meals <a class="btn small" href="{{ url_for('meal.scan') }}">📷 Scan a meal</a></h3>
+  <p><strong>{{ today.calories }}</strong> kcal · {{ today.protein }} g protein · {{ today.carbs }} g carbs · {{ today.fat }} g fat</p>
+  {% for m in meals %}
+    <p class="muted">{{ m.created_at|ist }} · {{ m.total_calories|round|int }} kcal · {{ m.protein_g|round|int }} g protein</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register · Desi Diet AI{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>Create your account</h2>
+  <form method="post" novalidate>
+    <label>Name <input name="name" value="{{ form.get('name','') }}" required minlength="2" maxlength="50"></label>
+    <label>Email <input type="email" name="email" value="{{ form.get('email','') }}" required></label>
+    <label>Password <input type="password" name="password" required minlength="8" maxlength="64">
+      <small>8+ characters with a letter and a number</small></label>
+    <label>Confirm password <input type="password" name="confirm_password" required></label>
+    <button class="btn" type="submit">Register</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</div>
+{% endblock %}

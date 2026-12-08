@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Your diet plan · Desi Diet AI{% endblock %}
+{% block content %}
+<h1>Your diet plan</h1>
+<p class="muted">{{ record.created_at|ist }} · BMI {{ record.bmi }} → target {{ record.target_bmi }}</p>
+
+{% if notes %}
+<div class="flash warning"><ul>{% for n in notes %}<li>{{ n }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<p>{{ plan.summary }}</p>
+
+<div class="grid4">
+  <div class="stat"><span>Calories</span><strong>{{ plan.daily_targets.calories }}</strong></div>
+  <div class="stat"><span>Protein</span><strong>{{ plan.daily_targets.protein_g }} g</strong></div>
+  <div class="stat"><span>Carbs</span><strong>{{ plan.daily_targets.carbs_g }} g</strong></div>
+  <div class="stat"><span>Fat / Fiber</span><strong>{{ plan.daily_targets.fat_g }} / {{ plan.daily_targets.fiber_g }} g</strong></div>
+</div>
+
+<h2>Daily meals</h2>
+{% for meal in plan.meals %}
+<div class="card">
+  <h3>{{ meal.time }} · {{ meal.name }} <span class="muted">{{ meal.total_calories }} kcal</span></h3>
+  <ul>
+    {% for item in meal['items'] %}
+      <li><strong>{{ item.food }}</strong> ({{ item.portion }}): {{ item.calories }} kcal{% if item.protein_g %}, {{ item.protein_g }} g protein{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+
+{% if plan.seasonal_produce %}<h3>Seasonal produce</h3><p>{{ plan.seasonal_produce|join(', ') }}</p>{% endif %}
+{% if plan.foods_to_avoid %}<h3>Foods to limit or avoid</h3><p>{{ plan.foods_to_avoid|join(', ') }}</p>{% endif %}
+
+{% if plan.weekly_plan %}
+<h2>Weekly structure</h2>
+<div class="card"><table>
+  <tr><th>Weeks</th><th>Focus</th><th>Goal</th></tr>
+  {% for w in plan.weekly_plan %}<tr><td>{{ w.week }}</td><td>{{ w.focus }}</td><td>{{ w.goal }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+{% if plan.monthly_goals %}
+<h2>Monthly goals</h2>
+<div class="card"><table>
+  <tr><th>Month</th><th>Goal</th><th>Checkpoint</th></tr>
+  {% for m in plan.monthly_goals %}<tr><td>{{ m.month }}</td><td>{{ m.goal }}</td><td>{{ m.checkpoint }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+{% if plan.lifestyle_tips %}
+<h2>Lifestyle tips</h2><ul>{% for t in plan.lifestyle_tips %}<li>{{ t }}</li>{% endfor %}</ul>
+{% endif %}
+
+<p><a class="btn small" href="{{ url_for('main.dashboard') }}">Back to dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Health profile · Desi Diet AI{% endblock %}
+
+{% macro select(name, label, options) %}
+<label>{{ label }}
+  <select name="{{ name }}" required>
+    {% for value, text in options %}
+      <option value="{{ value }}" {{ 'selected' if form.get(name)|string == value else '' }}>{{ text }}</option>
+    {% endfor %}
+  </select>
+</label>
+{% endmacro %}
+
+{% block content %}
+<div class="card">
+  <h2>Your health profile</h2>
+  <p class="muted">BMI now: <strong id="bmi-now">-</strong> &nbsp; Target BMI: <strong id="bmi-target">-</strong></p>
+  <form method="post" id="profile-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="form-grid">
+      <label>Age <input type="number" name="age" min="10" max="100" step="1" value="{{ form.get('age','') }}" required></label>
+      {{ select('gender', 'Gender', [('male','Male'),('female','Female')]) }}
+      <label>Height (cm) <input type="number" id="height_cm" name="height_cm" min="100" max="250" step="0.1" value="{{ form.get('height_cm','') }}" required></label>
+      <label>Current weight (kg) <input type="number" id="weight_kg" name="weight_kg" min="20" max="300" step="0.1" value="{{ form.get('weight_kg','') }}" required></label>
+      <label>Target weight (kg) <input type="number" id="target_weight_kg" name="target_weight_kg" min="20" max="300" step="0.1" value="{{ form.get('target_weight_kg','') }}" required></label>
+      <label>Timeline (weeks) <input type="number" name="timeline_weeks" min="2" max="104" value="{{ form.get('timeline_weeks', 12) }}" required></label>
+      {{ select('activity_level', 'Activity level', [('sedentary','Sedentary (desk job)'),('light','Light (1-3 days/week)'),('moderate','Moderate (3-5 days/week)'),('active','Active (6-7 days/week)'),('very_active','Very active (physical job + training)')]) }}
+      {{ select('diet_type', 'Diet type', [('veg','Vegetarian'),('non_veg','Non-vegetarian'),('eggetarian','Eggetarian'),('vegan','Vegan'),('jain','Jain')]) }}
+      {{ select('region', 'Regional cuisine', [('any','Any'),('north','North Indian'),('south','South Indian'),('east','East Indian'),('west','West Indian')]) }}
+    </div>
+    <label>Medical conditions <input name="medical_conditions" maxlength="300" placeholder="e.g. diabetes, thyroid (leave blank if none)" value="{{ form.get('medical_conditions','') }}"></label>
+    <label>Allergies <input name="allergies" maxlength="200" placeholder="e.g. peanuts, lactose" value="{{ form.get('allergies','') }}"></label>
+    <button class="btn" type="submit">Save profile</button>
+  </form>
+</div>
+{% endblock %}

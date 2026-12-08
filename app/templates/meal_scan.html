@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Meal scanner · Desi Diet AI{% endblock %}
+{% block content %}
+<h1>📷 Meal scanner</h1>
+<div class="card">
+  <p class="muted">Upload a clear, well-lit photo of your plate (JPG, PNG or WEBP, max 5 MB).</p>
+  <input type="file" id="meal-image" accept="image/png,image/jpeg,image/webp" capture="environment">
+  <img id="preview" class="preview hidden" alt="Meal preview">
+  <button id="analyze-btn" class="btn" disabled>Analyze meal</button>
+  <div id="meal-status" class="muted"></div>
+  <div id="meal-result"></div>
+</div>
+
+{% if meals %}
+<h3>Recent scans</h3>
+<div class="card">
+  {% for m in meals %}
+    <p>{{ m.created_at|ist }} · <strong>{{ m.total_calories|round|int }} kcal</strong> · {{ m.protein_g|round|int }} g protein · {{ m.carbs_g|round|int }} g carbs · {{ m.fat_g|round|int }} g fat</p>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/meal_upload.js') }}"></script>{% endblock %}
